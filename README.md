@@ -2,6 +2,8 @@
 
 Sistema de gestão para barbearias com multi-tenant, assinaturas e pagamentos.
 
+> **Nesta branch:** o `package.json` da API fica na raiz, não em `backend/`. Rode os comandos de Node na raiz do repositório. A árvore abaixo descreve a arquitetura originalmente planejada; esta cópia não inclui um frontend completo nem o arquivo `render.yaml`.
+
 ---
 
 ## 🗂 Estrutura do projeto
@@ -197,18 +199,13 @@ O frontend detecta o 402 e exibe a `AssinaturaVencida.jsx` automaticamente.
 ```bash
 # 1. Crie conta em render.com
 # 2. New > Web Service > conecte o repositório
-# 3. O render.yaml já configura tudo automaticamente
+# 3. Configure manualmente o serviço e o comando npm start
 # 4. Adicione as variáveis de ambiente secretas no painel
-# 5. Após deploy: POST https://api.barberpro.com.br/api/auth/migrate (opcional)
 ```
 
 ### Frontend → Vercel
-```bash
-npm install -g vercel
-cd frontend
-vercel --prod
-# Configure REACT_APP_API_URL nas environment variables do Vercel
-```
+
+O frontend completo não está versionado aqui. Os comandos de publicação de frontend pressupõem uma cópia separada que contenha esse projeto.
 
 ### Banco → Neon (recomendado, gratuito)
 ```
